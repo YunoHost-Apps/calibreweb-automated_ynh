@@ -19,6 +19,11 @@ ynh_app_setting_set --key="calibre_library_dir" --value="$calibre_library_dir"
 calibre_config_dir="$install_dir/config/.config/calibre"
 ynh_app_setting_set --key=calibre_config_dir --value=$calibre_config_dir
 
+# OPDS readers and KOReader sync authenticate with HTTP Basic auth against
+# Calibre-Web's own user database. SSOwat strips client-sent Basic auth headers
+# by default (spoofing protection), which breaks /opds downloads and /kosync.
+ynh_app_setting_set --key=protect_against_basic_auth_spoofing --value=false
+
 timezone=$(timedatectl show --value --property=Timezone)
 
 cwa_release=$(ynh_app_upstream_version)
