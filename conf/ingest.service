@@ -1,0 +1,23 @@
+[Unit]
+Description=__APP__ book ingest
+After=__APP__.service
+
+[Service]
+Type=oneshot
+User=__APP__
+Group=__APP__
+WorkingDirectory=__INSTALL_DIR__/cwa
+Environment="PATH=__PATH_WITH_CALIBRE__"
+Environment="HOME=__INSTALL_DIR__/config"
+EnvironmentFile=__INSTALL_DIR__/.env
+ExecStart=/bin/bash __INSTALL_DIR__/ingest.sh
+StandardOutput=append:/var/log/__APP__/__APP__.log
+StandardError=append:/var/log/__APP__/__APP__.log
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=full
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes

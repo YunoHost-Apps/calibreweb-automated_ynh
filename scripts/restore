@@ -34,6 +34,11 @@ ynh_restore "/etc/systemd/system/"${app}".service"
 
 systemctl enable "${app}" --quiet
 
+ynh_restore "/etc/systemd/system/${app}-ingest.service"
+ynh_restore "/etc/systemd/system/${app}-ingest.path"
+systemctl daemon-reload
+systemctl enable --now "${app}-ingest.path" --quiet
+
 yunohost service add "${app}" --description="CWA Browse eBook on the web" --log="$log_file"
 
 #=================================================

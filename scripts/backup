@@ -43,6 +43,8 @@ ynh_backup "/etc/fail2ban/filter.d/$app.conf"
 #=================================================
 
 ynh_backup "/etc/systemd/system/"${app}".service"
+ynh_backup "/etc/systemd/system/${app}-ingest.service"
+ynh_backup "/etc/systemd/system/${app}-ingest.path"
 
 #=================================================
 # BACKUP THE DATA DIRECTORY

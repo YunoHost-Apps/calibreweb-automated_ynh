@@ -167,6 +167,14 @@ ynh_config_add_systemd --service="${app}" --template="cwa.service"
 
 yunohost service add "${app}" --description="CWA Browse eBook on the web" --log="$log_file"
 
+# Upstream imports uploaded books with a Docker-only watcher service. Replace it with
+# a systemd path unit that runs the ingest processor when the ingest folder changes.
+ynh_config_add --template="ingest.sh" --destination="$install_dir/ingest.sh"
+ynh_config_add_systemd --service="${app}-ingest" --template="ingest.service"
+ynh_config_add --template="ingest.path" --destination="/etc/systemd/system/${app}-ingest.path"
+systemctl daemon-reload
+systemctl enable --now "${app}-ingest.path" --quiet
+
 #=================================================
 # STARTING APP
 #=================================================

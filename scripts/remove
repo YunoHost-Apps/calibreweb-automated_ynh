@@ -14,6 +14,10 @@ fi
 
 ynh_config_remove_systemd "${app}"
 
+systemctl disable --now "${app}-ingest.path" --quiet
+ynh_safe_rm "/etc/systemd/system/${app}-ingest.path"
+ynh_config_remove_systemd "${app}-ingest"
+
 #=================================================
 # REMOVE DATA DIR
 #=================================================

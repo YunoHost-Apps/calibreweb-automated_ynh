@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the __APP__ ingest folder
+
+[Path]
+PathModified=__INSTALL_DIR__/config/cwa-book-ingest
+Unit=__APP__-ingest.service
+
+[Install]
+WantedBy=multi-user.target
