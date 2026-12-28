@@ -86,14 +86,14 @@ chown -R $app:$app $install_dir
 # CREATE ADMIN USER
 #=================================================
 
-ynh_replace --match="engine = _session.bind" --replace="engine = _session.bind\n    create_admin_user(_session)" --file="$install_dir/.venv/lib/$pypath/calibre_web_automated/cps/ub.py"
+ynh_replace --match="engine = _session.bind" --replace="engine = _session.bind\n    create_admin_user(_session)" --file="$install_dir/.venv/lib/$pypath/site-packages/calibre_web_automated/cps/ub.py"
 
 #Use sed because the command with ynh_replace doesn’t appear to change anything, and so was the previous patch
 #ynh_replace --match="user.name = "admin"\n    user.email = "admin@example.org"\n    user.role = constants.ADMIN_USER_ROLES" --replace="user.name = "$admin"\n    user.email = "$admin_mail"\n    user.role = constants.ADMIN_USER_ROLES" --file="$install_dir/cwa/cps/ub.py"
 sed -i \
     -e "s/user\.name = \"admin\"/user.name = \"$admin\"/" \
     -e "s/user\.email = \"admin@example\.org\"/user.email = \"$admin_mail\"/" \
-    "$install_dir/.venv/lib/$pypath/calibre_web_automated/cps/ub.py"
+    "$install_dir/.venv/lib/$pypath/site-packages/calibre_web_automated/cps/ub.py"
   
 #=================================================
 # SETUP LOGROTATE
