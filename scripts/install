@@ -130,7 +130,7 @@ yunohost service add "${app}" --description="CWA Browse eBook on the web" --log=
 #=================================================
 ynh_script_progression "Start $app..."
 
-ynh_systemctl --service="${app}" --action="start" --wait_until="Starting Gevent server on" -t 60
+ynh_systemctl --service="${app}" --action="start" --wait_until="Started server process" -t 60
 ynh_systemctl --service="${app}" --action="stop"
 
 
@@ -141,7 +141,7 @@ ynh_script_progression "Updating database with the right values..."
 
 _ynh_adapt_cwa_db
 
-ynh_systemctl --service="${app}" --action="start" --wait_until="Starting Gevent server on" -t 60
+ynh_systemctl --service="${app}" --action="start" --wait_until="Started server process" -t 60
 
 #=================================================
 # END OF SCRIPT

@@ -144,7 +144,7 @@ yunohost service add "${app}" --description="CWA Browse eBook on the web" --log=
 #=================================================
 ynh_script_progression "Start $app..."
 
-ynh_systemctl --service="${app}" --action="start" --wait_until="Starting Gevent server on" -t 60
+ynh_systemctl --service="${app}" --action="start" --wait_until="Started server process" -t 60
 
 #=================================================
 # END OF SCRIPT
