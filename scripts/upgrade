@@ -63,8 +63,6 @@ ynh_script_progression "Adding $app's configuration files..."
 
 ynh_config_add --template=".env" --destination="$install_dir/.env"
 
-ynh_replace --match="engine = _session.bind" --replace="engine = _session.bind\n    create_admin_user(_session)" --file="$install_dir/cwa/cps/ub.py"
-
 #=================================================
 # NGINX CONFIGURATION
 #=================================================
