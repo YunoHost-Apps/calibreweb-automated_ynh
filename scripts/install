@@ -117,13 +117,6 @@ fi
 ynh_config_add_fail2ban --logpath="$log_file" --failregex="^.*LDAP Login failed for user .* IP-address: <HOST>.*$"
 
 #=================================================
-# UPDATE DATABASE
-#=================================================
-ynh_script_progression "Updating database with the right values..."
-
-_ynh_adapt_cwa_db
-
-#=================================================
 # SETUP SYSTEMD
 #=================================================
 
@@ -136,6 +129,17 @@ yunohost service add "${app}" --description="CWA Browse eBook on the web" --log=
 # STARTING APP
 #=================================================
 ynh_script_progression "Start $app..."
+
+ynh_systemctl --service="${app}" --action="start" --wait_until="Starting Gevent server on" -t 60
+ynh_systemctl --service="${app}" --action="stop"
+
+
+#=================================================
+# UPDATE DATABASE
+#=================================================
+ynh_script_progression "Updating database with the right values..."
+
+_ynh_adapt_cwa_db
 
 ynh_systemctl --service="${app}" --action="start" --wait_until="Starting Gevent server on" -t 60
 

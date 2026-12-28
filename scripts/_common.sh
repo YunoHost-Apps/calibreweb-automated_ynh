@@ -23,6 +23,7 @@ elif [ "$debian_maj_version" -eq 14 ] ; then
 fi
 
 _ynh_adapt_cwa_db() {
+
   # Correct path of binaries
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_kepubifypath='$install_dir/tools/kepubify'"
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_binariesdir='$install_dir/tools/calibre'"
