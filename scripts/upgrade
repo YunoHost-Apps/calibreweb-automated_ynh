@@ -9,7 +9,8 @@ source /usr/share/yunohost/helpers
 
 timezone=$(timedatectl show --value --property=Timezone)
 admin_mail=$(ynh_user_get_info --username="$admin" --key=mail)
-cwa_release=$(ynh_app_upstream_version)
+
+ynh_app_setting_set --key=protect_against_basic_auth_spoofing --value=False
 
 #=================================================
 # ENSURE DOWNWARD COMPATIBILITY
@@ -34,9 +35,6 @@ fi
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
 ynh_script_progression "Setting up source files..."
-
-ynh_script_progression "Setting up cwa..."
-ynh_setup_source --dest_dir="$install_dir/cwa" --full_replace=1
 
 # Install kepubify converter
 ynh_script_progression "Setting up kepubify..."
@@ -67,13 +65,6 @@ ynh_config_add --template=".env" --destination="$install_dir/.env"
 
 ynh_replace --match="engine = _session.bind" --replace="engine = _session.bind\n    create_admin_user(_session)" --file="$install_dir/cwa/cps/ub.py"
 
-#Use sed because the command with ynh_replace doesn’t appear to change anything, and so was the previous patch
-#ynh_replace --match="user.name = "admin"\n    user.email = "admin@example.org"\n    user.role = constants.ADMIN_USER_ROLES" --replace="user.name = "$admin"\n    user.email = "$admin_mail"\n    user.role = constants.ADMIN_USER_ROLES" --file="$install_dir/cwa/cps/ub.py"
-sed -i \
-    -e "s/user\.name = \"admin\"/user.name = \"$admin\"/" \
-    -e "s/user\.email = \"admin@example\.org\"/user.email = \"$admin_mail\"/" \
-    "$install_dir/cwa/cps/ub.py"
-
 #=================================================
 # NGINX CONFIGURATION
 #=================================================
@@ -81,24 +72,11 @@ ynh_script_progression "Updating nginx web server configuration..."
 
 ynh_script_progression "Upgrading nginx web server configuration..."
 #Cannot use empty string for X-script-name, causes an issue in the python prg
-#https://github.com/janeczku/calibre-web/wiki/Setup-Reverse-Proxy#nginx
+#https://calibre-web-automated.org/docs/running/https/#under-a-path
 if [ $path = "/" ] ; then
 	ynh_replace --match="        proxy_set_header	X-Script-Name		__PATH__;" \
 	            --replace="        proxy_set_header	X-Script-Name		/__PATH__;" \
 	            --file="../conf/nginx.conf"
-fi
-
-#Setting the proxy authentication in case calibre is not open to visitor.
-#https://github.com/janeczku/calibre-web/wiki/Setup-Reverse-Proxy#login-via-header-from-upstream-authentication-source
-if $(ynh_permission_has_user --permission=main --user=visitors); then
-	sqlite3 $install_dir/config/app.db "UPDATE settings SET config_reverse_proxy_login_header_name='', config_allow_reverse_proxy_header_login=0 WHERE ID=1;"
-	ynh_replace --match="        proxy_set_header	X-Remote-User" \
-	            --replace="#       proxy_set_header	X-Remote-User" \
-	            --file="../conf/nginx.conf"
-else
-	sqlite3 $install_dir/config/app.db "UPDATE settings SET config_reverse_proxy_login_header_name='X-Remote-User', config_allow_reverse_proxy_header_login='True', config_allow_reverse_proxy_header_login=1 WHERE ID=1;"
-	# Let YunoHost users in without a prior local account (SSO is the only login)
-	sqlite3 $install_dir/config/app.db "UPDATE settings SET config_reverse_proxy_auto_create_users=1 WHERE ID=1;"
 fi
 
 # Create a dedicated nginx config
@@ -107,36 +85,28 @@ ynh_config_add_nginx
 #=================================================
 # INSTALL DEPENDENCIES
 #=================================================
-ynh_script_progression "Starting patching operations..."
-_ynh_patch_cwa
+ynh_script_progression "Upgrading Python dependencies..."
 
-ynh_script_progression "Installing pip requirements..."
-
-pushd "$install_dir/cwa"
-	ynh_exec_as_app python3 -m venv "$install_dir/cwa/venv"
-	ynh_hide_warnings ynh_exec_as_app "$install_dir/cwa/venv/bin/pip" install --upgrade wheel pip setuptools
-	ynh_hide_warnings ynh_exec_as_app "$install_dir/cwa/venv/bin/pip" install --no-cache-dir --upgrade --use-pep517 -r "$install_dir/cwa/requirements.txt"
-	ynh_hide_warnings ynh_exec_as_app "$install_dir/cwa/venv/bin/pip" install --no-cache-dir --upgrade --use-pep517 -r "$install_dir/cwa/optional-requirements.txt"
-
-	find cps -type f -name "*.py" -exec sed -i 's#/app/calibre-web-automated#'"$install_dir/cwa"'#g' {} \;
-	find scripts -type f -name "*.py" -exec sed -i 's#/app/calibre-web-automated#'"$install_dir/cwa"'#g' {} \;
-
-	# Compile translations, otherwise we only have English
-	ynh_hide_warnings bash scripts/compile_translations.sh
+pushd "$install_dir"
+    ynh_exec_as_app python3 -m venv "$install_dir/.venv"
+	ynh_hide_warnings ynh_exec_as_app "$install_dir/.venv/bin/pip" install --upgrade pip
+	ynh_hide_warnings ynh_exec_as_app "$install_dir/.venv/bin/pip" install calibre-web-automated[ldap]=="$(ynh_app_upstream_version)"
 popd
-
-chmod +x "$install_dir/cwa/scripts/"*.sh || true
-chmod +x "$install_dir/cwa/scripts/"*.py || true
-chmod 775 "$install_dir/cwa/cps/"*.py || true
-
-pushd "$install_dir/cwa/scripts"
-  $install_dir/cwa/venv/bin/python3 auto_library.py
-popd
-
-ynh_script_progression "Creating koplugin.zip from KOReader plugin folder......"
-_ynh_create_koplugin
 
 chown -R $app:$app $install_dir
+
+#=================================================
+# CREATE ADMIN USER
+#=================================================
+
+ynh_replace --match="engine = _session.bind" --replace="engine = _session.bind\n    create_admin_user(_session)" --file="$install_dir/cwa/cps/ub.py"
+
+#Use sed because the command with ynh_replace doesn’t appear to change anything, and so was the previous patch
+#ynh_replace --match="user.name = "admin"\n    user.email = "admin@example.org"\n    user.role = constants.ADMIN_USER_ROLES" --replace="user.name = "$admin"\n    user.email = "$admin_mail"\n    user.role = constants.ADMIN_USER_ROLES" --file="$install_dir/cwa/cps/ub.py"
+sed -i \
+    -e "s/user\.name = \"admin\"/user.name = \"$admin\"/" \
+    -e "s/user\.email = \"admin@example\.org\"/user.email = \"$admin_mail\"/" \
+    "$install_dir/.venv/lib/$pypath/calibre_web_automated/cps/ub.py"
 
 #=================================================
 # SETUP LOGROTATE

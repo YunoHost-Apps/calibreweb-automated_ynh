@@ -15,17 +15,6 @@ fi
 ynh_config_remove_systemd "${app}"
 
 #=================================================
-# REMOVE DATA DIR
-#=================================================
-
-# Remove the data directory if --purge option is used
-if [ "${YNH_APP_PURGE:-0}" -eq 1 ]
-then
-	ynh_script_progression "Removing app data directory..."
-	ynh_safe_rm "$calibre_library_dir"
-fi
-
-#=================================================
 # REMOVE NGINX CONFIGURATION
 #=================================================
 ynh_script_progression "Removing nginx web server configuration..."
