@@ -44,12 +44,14 @@ ram.runtime = "200M"
     default = "all_users"
 
 [resources]
+    # Only for the autoupdater
     [resources.sources.main]
-    url = "https://github.com/crocodilestick/Calibre-Web-Automated/archive/refs/tags/v4.0.8.tar.gz"
-    sha256 = "c7de7c778e7790e19a6ef1b0f17198e929d4b721bb110c8cfd254d8bb4cd698a"
-
+    url = "https://github.com/crocodilestick/Calibre-Web-Automated/archive/refs/tags/v5.0.0.tar.gz"
+    sha256 = "4c5200337f91de1807b1249694fe37c9eac4cef12cad5dd1fed54c3b28c5a669"
     autoupdate.strategy = "latest_github_release"
     autoupdate.version_regex = "^[vV](.*)$"
+    prefetch = false
+    
 
     [resources.sources.calibre]
     amd64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.21.0/calibre-9.21.0-x86_64.txz"
