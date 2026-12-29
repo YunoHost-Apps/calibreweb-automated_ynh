@@ -27,7 +27,7 @@ ynh_script_progression "Ensuring downward compatibility..."
 if ynh_app_upgrading_from_version_before 5.0.0~ynh1
 then
 
-  ynh_app_setting_set --key="calibre_library_dir" --value="$calibre_library_dir"
+  ynh_app_setting_set --key="cwa_library_dir" --value="$calibre_library_dir"
   ynh_app_setting_delete --key=calibre_library_dir
 
   ynh_app_setting_set --key="calibre_config_directory" --value="$calibre_config_dir"

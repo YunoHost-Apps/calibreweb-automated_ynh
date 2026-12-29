@@ -35,8 +35,9 @@ _ynh_adapt_cwa_db() {
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_ldap_dn='dc=yunohost,dc=org'"
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_ldap_user_object='(&(objectClass=posixAccount)(permission=cn=$app.main,ou=permission,dc=yunohost,dc=org)(uid=%s))'"
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_ldap_group_object_filter='(&(objectClass=posixGroup)(cn=%s.main))'"
-  sqlite3 $install_dir/config/app.db "UPDATE settings SET config_reverse_proxy_auto_create_users=1 WHERE ID=1;"
-  
+
+  sqlite3 $install_dir/config/app.db "UPDATE settings SET config_reverse_proxy_login_header_name='X-Remote-User', config_allow_reverse_proxy_header_login='True', config_allow_reverse_proxy_header_login=1 WHERE ID=1;"
+
   # Correct logs path
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_logfile='$log_file'"
   sqlite3 $install_dir/config/app.db "UPDATE settings SET config_access_log='1'"
