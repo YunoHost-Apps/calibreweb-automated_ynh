@@ -44,9 +44,3 @@ ynh_safe_rm "$access_log_file"
 # MESSAGE TO USER
 #=================================================
 ynh_script_progression "Removal of $app completed"
-
-# Remove the data directory if --purge option is used
-if [ "${YNH_APP_PURGE:-0}" -eq 0 ]
-then
-	ynh_print_info "The library folder $calibre_dir was not deleted. Delete it manually if required"
-fi

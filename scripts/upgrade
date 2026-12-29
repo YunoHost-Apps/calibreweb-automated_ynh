@@ -71,6 +71,9 @@ ynh_multimedia_addaccess $app
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
 
+cwa_library_dir=$(ynh_app_setting_get --key=cwa_library_dir)
+calibre_config_directory=$(ynh_app_setting_get --key=calibre_config_directory)
+
 ynh_config_add --template=".env" --destination="$install_dir/.env"
 
 #=================================================
