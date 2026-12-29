@@ -1,28 +1,45 @@
 version = "1.0"
 
-[main]
-name.en = "main configuration"
-name.fr = "Configuration principale"
+[calibre]
+name.en = "Calibre related configuration"
+name.fr = "Configuration en lien avec Calibre"
 services = ["__APP__"]
 
-    [main.library_dir]
+    [calibre.library]
     name = "Library Path"
 
-        [main.library_dir.calibre_library_dir]
+        [main.library.cwa_library_dir]
         ask.en = "Change path of your electronic library"
+        ask.fr = "Changer le chemin de la bibliothèque électronique"
         help.en = "Please assure that read/write permissions to this location are correctly set"
+        help.fr = "Veuillez vous assurer que les permissions de lecture/écriture sont correctement appliquées à ce chemin"
         type = "path"
+        bind = "CWA_LIBRARY_DIR:/var/www/__APP__/.env"
 
 
-    [main.config]
+    [calibre.config]
     name.en = "Configuration options"
     name.fr = "Options de configuration"
 
-        [main.config.data_dir]
-        ask.en = "Change data directory."
-        ask.fr = "Changer le répertoire de données."
+        [main.config.calibre_config_directory]
+        ask.en = "Change the data directory where are stored your Calibre config files."
+        ask.fr = "Change le répertoire de données où sont stockés vos fichiers de configuration Calibre."
         type = "path"
         default = "/var/www/__APP__/config/.config/calibre"
-        help.en = "Change the data directory where are stored your Calibre config files."
-        help.fr = "Change le répertoire de données où sont stockés vos fichiers de configuration Calibre."
-        bind = "CALIBRE_CONFIG_DIR:/var/www/__APP__/.env"
+        bind = "CALIBRE_CONFIG_DIRECTORY:/var/www/__APP__/.env"
+
+[misc]
+name.en = "Various settings"
+name.fr = "Configurations variées"
+services = ["__APP__"]
+
+    [misc.config]
+
+        [misc.config.cwa_web_workers]
+        ask.en = "Change the number of workers (1, 2, 3 or 4)"
+        ask.fr = "Change le nombre de workers (1, 2, 3 ou 4)"
+        type = "number"
+        default = "2"
+        help.en = "The more workers, the more RAM will be used."
+        help.fr = "Plus il y ade workers, plus la RAM sera utilisée."
+        bind = "CWA_WEB_WORKERS:/var/www/__APP__/.env"

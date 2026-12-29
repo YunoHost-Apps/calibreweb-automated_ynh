@@ -89,7 +89,7 @@ ram.runtime = "200M"
     [resources.install_dir]
 
     [resources.data_dir]
-    subdirs = [ "eBook" ]
+    subdirs = [ "eBook", "ingest", "originals" ]
 
 
     [resources.permissions]
@@ -125,15 +125,17 @@ ram.runtime = "200M"
 
     [resources.apt]
     packages = [
-        "sqlite3",        # to tweak the database in the scripts
+        "sqlite3",              # to tweak the database in the scripts
 
-        "python3-venv",
+        "python3-venv",         # for the package to build and run
         "build-essential",
         "python3-dev",
         "libmagic1",
         "libmagickwand-dev",
+        "lsof",
+        "imagemagick",
 
-        "libldap2-dev", # for LDAP
+        "libldap2-dev",         # for LDAP
         "libsasl2-dev",
 
         "unar",
