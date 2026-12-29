@@ -33,12 +33,10 @@ then
   ynh_app_setting_set --key="calibre_config_directory" --value="$calibre_config_dir"
   ynh_app_setting_delete --key=calibre_config_dir
 
-
   ynh_safe_rm "$install_dir"/cwa
+  ynh_safe_rm "$install_dir"/ingest
   ynh_safe_rm "$install_dir"/.bash_history
   ynh_safe_rm "$install_dir"/.npm
-
-  mv "$install_dir"/ingest "$data_dir"/ingest
 fi
 
 ynh_app_setting_set_default --key=cwa_web_workers --value="2"
