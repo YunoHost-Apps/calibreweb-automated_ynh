@@ -19,6 +19,11 @@ ynh_script_progression "Stopping $app's systemd service..."
 
 ynh_systemctl --service="${app}" --action="stop"
 
+#=================================================
+# ENSURE DOWNWARD COMPATIBILITY
+#=================================================
+ynh_script_progression "Ensuring downward compatibility..."
+
 if ynh_app_upgrading_from_version_before 5.0.0~ynh1
 then
 
@@ -35,14 +40,6 @@ then
 
   mv "$install_dir"/ingest "$data_dir"/ingest
 fi
-
-#=================================================
-# ENSURE DOWNWARD COMPATIBILITY
-#=================================================
-ynh_script_progression "Ensuring downward compatibility..."
-
-ynh_app_setting_set_default --key=calibre_config_dir --value="$install_dir/config/.config/calibre"
-
 
 ynh_app_setting_set_default --key=cwa_web_workers --value="2"
 

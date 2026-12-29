@@ -13,15 +13,16 @@ source /usr/share/yunohost/helpers
 
 admin_mail=$(ynh_user_get_info --username="$admin" --key=mail)
 
-#calibre_config_dir="$install_dir/config/.config/calibre"
-#ynh_app_setting_set --key=calibre_config_dir --value=$calibre_config_dir
-
 timezone=$(timedatectl show --value --property=Timezone)
 
 ynh_app_setting_set --key=protect_against_basic_auth_spoofing --value=False
 
 # Init settings of the config_panel
 ynh_app_setting_set_default --key=cwa_web_workers --value="2"
+
+ynh_app_setting_set_default --key=cwa_library_dir --value="$data_dir/eBook"
+
+ynh_app_setting_set_default --key=calibre_config_directory --value="$install_dir/config/.config/calibre"
 
 
 #=================================================
