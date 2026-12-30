@@ -45,20 +45,6 @@ ynh_backup "/etc/fail2ban/filter.d/$app.conf"
 ynh_backup "/etc/systemd/system/"${app}".service"
 
 #=================================================
-# BACKUP THE DATA DIRECTORY
-#=================================================
-
-if ( [ ${do_not_backup_data:-0} -eq 1 ] || [ $BACKUP_CORE_ONLY -eq 1 ] )
-    then
-		if [ $BACKUP_CORE_ONLY -eq 1 ]
-		then
-		ynh_print_warn "Your electronic library will not be backed-up, because 'BACKUP_CORE_ONLY' is set. If you want to backup up $app with your library, please do a manual backup."
-		else
-		ynh_backup "$calibre_library_dir"
-		fi
-	fi
-
-#=================================================
 # END OF SCRIPT
 #=================================================
 

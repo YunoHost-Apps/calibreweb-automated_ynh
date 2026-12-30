@@ -7,19 +7,20 @@ name = "Calibre-Web Automated"
 description.en = "Fully automate and simplify your eBook set up"
 description.fr = "Automatisez et simplifiez entièrement votre bibliothèque de livres numériques"
 
-version = "4.0.8~ynh5"
+version = "5.0.0~ynh1"
 
 maintainers = ["Thovi98"]
 
 [upstream]
 license = "GPL-3.0-only"
-admindoc = "https://github.com/crocodilestick/Calibre-Web-Automated/wiki"
-code = "https://github.com/crocodilestick/Calibre-Web-Automated/"
+website = "https://calibre-web-automated.org"
+admindoc = "https://calibre-web-automated.org/docs/start/pip"
+code = "https://github.com/crocodilestick/Calibre-Web-Automated"
 
 fund = "https://ko-fi.com/crocodilestick"
 
 [integration]
-yunohost = ">= 12.1.39"
+yunohost = ">= 12.1.40.1"
 helpers_version = "2.1"
 architectures = ["amd64", "arm64"]
 multi_instance = true
@@ -43,18 +44,20 @@ ram.runtime = "200M"
     default = "all_users"
 
 [resources]
+    # Only for the autoupdater
     [resources.sources.main]
-    url = "https://github.com/crocodilestick/Calibre-Web-Automated/archive/refs/tags/v4.0.8.tar.gz"
-    sha256 = "c7de7c778e7790e19a6ef1b0f17198e929d4b721bb110c8cfd254d8bb4cd698a"
-
+    url = "https://github.com/crocodilestick/Calibre-Web-Automated/archive/refs/tags/v5.0.0.tar.gz"
+    sha256 = "4c5200337f91de1807b1249694fe37c9eac4cef12cad5dd1fed54c3b28c5a669"
     autoupdate.strategy = "latest_github_release"
     autoupdate.version_regex = "^[vV](.*)$"
+    prefetch = false
+    
 
     [resources.sources.calibre]
-    amd64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.19.0/calibre-9.19.0-x86_64.txz"
-    amd64.sha256 = "35c1cbda1a2548aceeb89cb0a4be47a36025b5dc102ac046f7eaf98ba46a452d"
-    arm64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.19.0/calibre-9.19.0-arm64.txz"
-    arm64.sha256 = "8de5c5d3af3f28e0227e215a27e8d69c14c50a38cc3065b249996997df392a2f"
+    amd64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.21.0/calibre-9.21.0-x86_64.txz"
+    amd64.sha256 = "170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de"
+    arm64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.21.0/calibre-9.21.0-arm64.txz"
+    arm64.sha256 = "903d7b97ae6eadb3a052139f12aac5747a2f20a28a0cf5a4c1eb106a1a46c4ba"
     
     format = "tar.xz"
     in_subdir = false
@@ -66,14 +69,14 @@ ram.runtime = "200M"
     autoupdate.asset.arm64 = ".*arm64.txz"
 
     [resources.sources.kepubify]
-    arm64.url = "https://github.com/pgaskin/kepubify/releases/download/v5.0.0/kepubify-linux-arm64"
-    arm64.sha256="6d6b44725f3161f3fa9f364c3c7cabd810a67e90420e18c84fe9f366c80d6782"
-    armhf.url = "https://github.com/pgaskin/kepubify/releases/download/v5.0.0/kepubify-linux-arm"
-    armhf.sha256 = "57aa3e1a2d8e30af2ebce70e4c203889ee2b66d4b97c9d88a24b6f40b0de26a5"
-    i386.url = "https://github.com/pgaskin/kepubify/releases/download/v5.0.0/kepubify-linux-32bit"
-    i386.sha256 = "ebcc4d70b45d4995fc4022880ccfa11dc28f0c826953f814737a2d8f59570ddf"
-    amd64.url = "https://github.com/pgaskin/kepubify/releases/download/v5.0.0/kepubify-linux-64bit"
-    amd64.sha256 = "cb77fe364f780feea8de4586600f7160c7516586c21d9a80b1504c6630389069"
+    arm64.url = "https://github.com/pgaskin/kepubify/releases/download/v5.1.0/kepubify-linux-arm64"
+    arm64.sha256="00d160e8601864c61bf8a951529790ad67adcc60fecf3cb3953fd004f33eafd2"
+    armhf.url = "https://github.com/pgaskin/kepubify/releases/download/v5.1.0/kepubify-linux-arm"
+    armhf.sha256 = "24df632adb0bfc5dffc674f5e0dc9987ee9d22d80db7f5ab68a01ac1d443b261"
+    i386.url = "https://github.com/pgaskin/kepubify/releases/download/v5.1.0/kepubify-linux-32bit"
+    i386.sha256 = "30e0674a9fce2e3c6f96a4693b7c6f430be68e3e65eeb8675c084d9b8dc55722"
+    amd64.url = "https://github.com/pgaskin/kepubify/releases/download/v5.1.0/kepubify-linux-64bit"
+    amd64.sha256 = "d66472624f07902b06cbf5ea6d92f23901171010586574ff11a58ba0436a0337"
 
     autoupdate.upstream = "https://github.com/pgaskin/kepubify"
     autoupdate.strategy = "latest_github_release"
@@ -88,7 +91,7 @@ ram.runtime = "200M"
     [resources.install_dir]
 
     [resources.data_dir]
-    subdirs = [ "eBook" ]
+    subdirs = [ "eBook", "ingest", "originals" ]
 
 
     [resources.permissions]
@@ -124,16 +127,20 @@ ram.runtime = "200M"
 
     [resources.apt]
     packages = [
-        "sqlite3",        # to tweak the database in the scripts
-        "imagemagick",    # for cover extraction from EPUBs
-        "python3-venv",   # for installing a venv environnement in the scripts
-        "python3-dev",    # for compiling the ldap dependency during pip install
-        "libldap2-dev",   # for compiling the ldap dependency during pip install
-        "libsasl2-dev",   # for compiling the ldap dependency during pip install
-        "libjpeg-dev",    # for comics and image reading in browser
-        "build-essential", # for building lol
-        "unrar-free",
-        "zip",              # for creating the koplugin.zip during install and upgrade script
+        "sqlite3",              # to tweak the database in the scripts
+
+        "python3-venv",         # for the package to build and run
+        "build-essential",
+        "python3-dev",
+        "libmagic1",
+        "libmagickwand-dev",
+        "lsof",
+        "imagemagick",
+
+        "libldap2-dev",         # for LDAP
+        "libsasl2-dev",
+
+        "unar",
     ]
     packages_from_raw_bash = """
     if [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then
