@@ -50,29 +50,12 @@ mkdir -p /var/log/$app
 chown -R $app:$app /var/log/$app
 
 #=================================================
-# RESTORE THE DATA DIRECTORY
-#=================================================
-ynh_script_progression "Restoring data directory if required..."
-
-ynh_restore "$calibre_library_dir" || true
-
-#=================================================
 # RESTORE THE MULTIMEDIA DIR IF NOT EXISTING
 #=================================================
 ynh_script_progression "Restoring the multimedia directory..."
 
 ynh_multimedia_build_main_dir
 ynh_multimedia_addaccess $app
-
-#=================================================
-# INITIALIZE DATA IF NOT EXISTING
-#=================================================
-
-if [ ! -e "$calibre_library_dir" ]; then
-	ynh_print_info "Create calibre library folder $calibre_library_dir"
-	mkdir -p $calibre_library_dir
-	chown -R $app:$app $calibre_library_dir
-fi
 
 #=================================================
 # RESTORE THE FAIL2BAN CONFIGURATION
@@ -103,14 +86,9 @@ ynh_systemctl --service=nginx --action=reload
 #=================================================
 ynh_script_progression "Starting a systemd service..."
 
-ynh_systemctl --service="${app}" --action="start" --wait_until="Starting Gevent server on" -t 60
+ynh_systemctl --service="${app}" --action="start" --wait_until="Started server process" -t 60
 
 #=================================================
 # END OF SCRIPT
 #=================================================
 ynh_script_progression "Restoration completed for $app"
-
-#=================================================
-# WARNING FOR READ ACCESS
-#=================================================
-ynh_print_warn "Please, give required access to $app user to the $calibre_library_dir folder."

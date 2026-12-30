@@ -10,7 +10,8 @@ It shall NOT be edited by hand.
 
 Fully automate and simplify your eBook set up
 
-[![Version: 4.0.8~ynh5](https://img.shields.io/badge/Version-4.0.8~ynh5-rgb(18,138,11)?style=for-the-badge)](https://ci-apps.yunohost.org/ci/apps/calibreweb-automated/)
+[![🌐 Official app website](https://img.shields.io/badge/Official_app_website-darkgreen?style=for-the-badge)](https://calibre-web-automated.org)
+[![Version: 5.0.0~ynh1](https://img.shields.io/badge/Version-5.0.0~ynh1-rgb(18,138,11)?style=for-the-badge)](https://ci-apps.yunohost.org/ci/apps/calibreweb-automated/)
 
 <div align="center">
 <a href="https://apps.yunohost.org/app/calibreweb-automated"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_more_info_on_the_appstore.svg"/></a>
@@ -25,7 +26,7 @@ Fully automate and simplify your eBook set up
 
 [![Automatic tests level](https://apps.yunohost.org/badge/cilevel/calibreweb-automated)](https://ci-apps.yunohost.org/ci/apps/calibreweb-automated/)
 
-🛠️ Upstream Calibre-Web Automated repository: <https://github.com/crocodilestick/Calibre-Web-Automated/>
+🛠️ Upstream Calibre-Web Automated repository: <https://github.com/crocodilestick/Calibre-Web-Automated>
 
 Pull request are welcome and should target the [`testing` branch](https://github.com/YunoHost-Apps/calibreweb-automated_ynh/tree/testing).
 
