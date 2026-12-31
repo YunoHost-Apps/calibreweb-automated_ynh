@@ -7,7 +7,7 @@ name = "Calibre-Web Automated"
 description.en = "Fully automate and simplify your eBook set up"
 description.fr = "Automatisez et simplifiez entièrement votre bibliothèque de livres numériques"
 
-version = "5.0.0~ynh1"
+version = "5.0.0~ynh2"
 
 maintainers = ["Thovi98"]
 
@@ -54,19 +54,19 @@ ram.runtime = "200M"
     
 
     [resources.sources.calibre]
-    amd64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.21.0/calibre-9.21.0-x86_64.txz"
-    amd64.sha256 = "170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de"
-    arm64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.21.0/calibre-9.21.0-arm64.txz"
-    arm64.sha256 = "903d7b97ae6eadb3a052139f12aac5747a2f20a28a0cf5a4c1eb106a1a46c4ba"
+    amd64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.19.0/calibre-9.19.0-x86_64.txz"
+    amd64.sha256 = "35c1cbda1a2548aceeb89cb0a4be47a36025b5dc102ac046f7eaf98ba46a452d"
+    arm64.url = "https://github.com/Thovi98/calibre-backup/releases/download/v9.19.0/calibre-9.19.0-arm64.txz"
+    arm64.sha256 = "8de5c5d3af3f28e0227e215a27e8d69c14c50a38cc3065b249996997df392a2f"
     
     format = "tar.xz"
     in_subdir = false
 
     # We sync release from official repo https://github.com/kovidgoyal/calibre because they only keep the assets of latest version…
-    autoupdate.upstream = "https://github.com/Thovi98/calibre-backup"
-    autoupdate.strategy = "latest_github_release"
-    autoupdate.asset.amd64 = ".*x86_64.txz"
-    autoupdate.asset.arm64 = ".*arm64.txz"
+    #autoupdate.upstream = "https://github.com/Thovi98/calibre-backup"
+    #autoupdate.strategy = "latest_github_release"
+    #autoupdate.asset.amd64 = ".*x86_64.txz"
+    #autoupdate.asset.arm64 = ".*arm64.txz"
 
     [resources.sources.kepubify]
     arm64.url = "https://github.com/pgaskin/kepubify/releases/download/v5.1.0/kepubify-linux-arm64"
